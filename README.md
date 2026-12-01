@@ -79,39 +79,4 @@ ragebaiters.de/
 
 ---
 
-## Neue Teammitglieder einladen
 
-Jedes neue Mitglied braucht einen **Einladungscode**. So legst du einen an:
-
-1. Supabase-Dashboard → **Table Editor** → Tabelle `invites`.
-2. **Insert row** → `code` = z.B. `JASON-2026` → Save.
-3. Den Code an das Teammitglied weitergeben.
-4. Nach der Registrierung auf `register.html` ist der Code verbraucht.
-
-## Admin-Rechte vergeben
-
-Nach der Registrierung steht dein Account auf `role = 'member'`. Ein Admin kann
-bisher nichts Besonderes – das Feld ist vorbereitet für spätere Erweiterungen
-(z.B. andere Bilder löschen dürfen).
-Zum Upgraden: Supabase → Table Editor → `profiles` → deine Zeile → `role` auf `admin` setzen.
-
----
-
-## Was die Regeln garantieren (RLS-Policies)
-
-- Jeder (auch ausgeloggt) darf die **Mediathek** sehen.
-- Nur **eingeloggte** User dürfen Bilder **hochladen**.
-- Jeder User kann **nur seine eigenen** Bilder löschen.
-- Direkte Schreibzugriffe auf `invites` sind komplett gesperrt – Codes werden
-  ausschließlich über die SQL-Funktion `redeem_invite()` eingelöst.
-
----
-
-## Was kostet das?
-Der kostenlose Supabase-Plan reicht locker für euch:
-- 500 MB Datenbank
-- 1 GB Datei-Storage
-- 50.000 aktive User / Monat
-- 5 GB Traffic / Monat
-
-Für ein Airsoft-Team-Portal ist das völlig ausreichend.
